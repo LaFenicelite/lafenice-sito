@@ -1,0 +1,300 @@
+# Tutorial — Foto prodotto & passaggio a 3D
+
+Guida operativa per fotografare i flaconi La Fenice in modo coerente, e portarli a un livello "luxury web" (rotazione 360, mesh 3D, zoom su etichetta). Setup minimo, equipment economico, workflow ripetibile.
+
+---
+
+## Indice
+
+1. [Setup fotografico minimo](#1-setup-fotografico-minimo)
+2. [Procedura 30 scatti (per drag-spin)](#2-procedura-30-scatti-per-drag-spin)
+3. [Foto vs Video — quando usare cosa](#3-foto-vs-video--quando-usare-cosa)
+4. [Trasformare le foto in 3D — le 4 strade](#4-trasformare-le-foto-in-3d--le-4-strade)
+5. [Quale strada scegliere](#5-quale-strada-scegliere)
+6. [Checklist finale prima di mandare a Claude](#6-checklist-finale-prima-di-mandare-a-claude)
+
+---
+
+## 1. Setup fotografico minimo
+
+**Equipment totale: ~25 €, una volta sola.**
+
+| Cosa | Dove | Costo |
+|---|---|---|
+| Giradisco IKEA Snudda 80×80 cm (o "lazy susan" qualsiasi) | IKEA / Amazon | ~6 € |
+| Cartoncino bianco opaco 50×70 cm (sfondo) | Cartoleria | ~3 € |
+| Cavalletto smartphone (anche economico) | Amazon | ~12 € |
+| Lampada da scrivania con paralume bianco | Già a casa | 0 € |
+| Foglio A4 bianco (diffusore della lampada) | Stampante | 0 € |
+| iPhone (qualunque dal 12 in su va benissimo) | Hai già | 0 € |
+
+### Disposizione
+
+```
+  [iPhone su cavalletto, ~50 cm dal flacone]
+              |
+              |
+              v
+   ┌───────────────────────┐
+   │                       │
+   │   CARTONCINO BIANCO   │  <-- sfondo opaco, no riflessi
+   │                       │
+   │      ┌─────┐          │
+   │      │ FLA │  <- flacone al centro del giradisco
+   │      │ CONE│
+   │      └─────┘          │
+   │     [giradisco]       │
+   │                       │
+   └───────────────────────┘
+        |
+   45° laterale
+        |
+   [LAMPADA + foglio A4 davanti come diffusore]
+```
+
+### Regole oro per la luce
+
+- **NO flash**. Mai. Crea riflessi sul packaging metallico/lucido.
+- **NO luce diretta dal sole**. Cambia colore e intensità nei minuti che ci impiegherai.
+- **NO luce sopra** (ombra dura sul tappo).
+- **SÌ luce laterale a 45°** filtrata da un foglio A4 a 10-15 cm davanti alla lampadina → diventa "softbox da poveri", ombre morbide.
+- **Stanza con tende chiuse** (controllo della luce ambiente).
+
+### Impostazioni iPhone
+
+1. App **Foto** nativa, modalità Foto (non Ritratto, non Notte).
+2. **Tap sul flacone + tieni premuto** finché non appare "AE/AF Lock" giallo in alto → blocca esposizione + messa a fuoco. Fondamentale: tutte le 30 foto avranno **identici** colore e nitidezza.
+3. Disattiva HDR automatico (Impostazioni → Fotocamera → HDR auto: OFF). HDR fonde più esposizioni, può alterare colori del packaging.
+4. **Live Photos OFF** (occupa spazio inutile).
+5. Formato **HEIF** o **JPEG max quality** (Impostazioni → Fotocamera → Formato → "Massima compatibilità" se vuoi JPEG diretto, altrimenti "Alta efficienza" per HEIC).
+
+---
+
+## 2. Procedura 30 scatti (per drag-spin)
+
+Tempo per prodotto: **45 minuti**. Più ne fai, più diventerai veloce.
+
+### Passo per passo
+
+1. **Setup** (5 min): monta giradisco + cartoncino + cavalletto + lampada come da schema sopra.
+2. **Flacone centrato**: posiziona il flacone al **centro esatto** del giradisco. Importante: se è decentrato, ruotando si sposterà nell'inquadratura e lo spin sembrerà "ballerino".
+3. **Inquadratura**: il flacone deve occupare il **70-80%** del frame in altezza. NON usare lo zoom dell'iPhone — avvicina il cavalletto col corpo, lo zoom digitale degrada la qualità.
+4. **AE/AF Lock**: tap lungo sul flacone nell'app Camera, conferma "AE/AF Lock" giallo.
+5. **Scatto 1**: vista frontale (etichetta principale verso la camera).
+6. **Ruota di 12°**: un "tic" di polso. 360° / 30 scatti = 12° per scatto. Non sbatterti, anche ±2° va bene; quello che conta è procedere sempre nella **stessa direzione** (es. sempre orario).
+7. **Scatto 2**.
+8. Ripeti fino a **30 scatti totali** = un giro completo.
+9. (Opzionale, +15 min) **Secondo giro da 45° sopra**: alza il cavalletto e abbassa l'angolo della camera così da vedere il tappo. Altri 12-15 scatti. Serve solo se vuoi un mesh 3D vero (vedi sezione 4).
+
+### Errori comuni
+
+- ❌ Cambiare zoom o distanza durante i 30 scatti → frame di dimensione diversa → spin "saltellante".
+- ❌ Spostare la lampada o aprire una tenda → colore del packaging cambia tra scatto 7 e scatto 21.
+- ❌ Toccare il flacone con le mani sporche → si vede al magnifier zoom 2.4×.
+- ❌ Sfondo con piega o riflesso → il post-processing di rimozione sfondo lascia aloni dove c'è la piega.
+- ❌ Inclinazione iPhone non perfettamente verticale → effetto "torre di Pisa" sui frame.
+
+### Naming dei file
+
+Quando trasferisci dal iPhone al computer, **rinomina i file in ordine di scatto**:
+```
+01.jpeg
+02.jpeg
+03.jpeg
+...
+30.jpeg
+```
+
+Mettili in:
+```
+public/prodotti/{slug-prodotto}/raw/
+```
+
+Dove `{slug-prodotto}` è un identificatore univoco (es. `tahe-keratin-gold`, `cadiveu-acai-oil`).
+
+A questo punto basta dire a Claude: **"foto prodotto X pronte in /raw"** → lo script `rembg` rimuove lo sfondo e produce i 30 PNG con alpha pronti per il sito.
+
+---
+
+## 3. Foto vs Video — quando usare cosa
+
+### Verdetto netto: **foto vincono per il web luxury**.
+
+| Aspetto | Foto (30 scatti) | Video (rotazione 60-90s) |
+|---|---|---|
+| Risoluzione effettiva | 24-48 MP per frame | 8 MP per frame (4K) |
+| Nitidezza etichetta a zoom 2.4× | ★★★★★ | ★★★ |
+| Tempo cattura | 45 min | 5 min |
+| Compressione | Quasi-lossless | H.264/H.265 (artefatti su caratteri piccoli) |
+| Bilanciamento bianco correggibile per-frame | ✅ | ❌ (fisso sul clip) |
+| Overlap garantito | Va controllato | ✅ automatico |
+| Standard luxury (Cartier, Patek, Hermès) | ✅ | ❌ |
+| Standard mass-market (Shein, Asos) | ❌ | ✅ |
+| Compatibile con mesh 3D vero | ⚠️ servono 30+ scatti regolari | ✅ ottimale per Polycam/Luma |
+
+### Quando il video va invece bene
+
+- **Hai già il video fatto** e non vuoi rifare nulla → compromesso ragionevole. Estraggo 30 frame col `ffmpeg` e va.
+- **Vuoi un mesh 3D vero** per effetti Apple-style (illuminazione che reagisce al cursore, ombre dinamiche, depth-of-field). Vedi sezione 4 — la pipeline video → mesh è più veloce e meno sensibile a errori della pipeline foto → mesh.
+- **Stai testando velocemente** un nuovo prodotto prima di investire 45 min nelle foto definitive.
+
+---
+
+## 4. Trasformare le foto in 3D — le 4 strade
+
+Quattro percorsi, dal più semplice (zero 3D, ma sembra 3D) al più professionale (mesh vero a 4K).
+
+### Strada A — 360 spin foto-based (zero 3D vero)
+
+**Cosa è:** le 30 foto stesse diventano i "frame" di una rotazione. L'utente trascina sull'immagine e cambia foto → sembra che il flacone ruoti.
+
+**Pro:**
+- ✅ Nitidezza etichette al 100% (sono foto raw, non texture compressa)
+- ✅ Zero tool aggiuntivi, gestito dal sito
+- ✅ Magnifier zoom Amazon-style funziona perfettamente in sovrapposizione
+- ✅ Pesante quanto le foto stesse (~10-30 MB totali con compressione PNG)
+
+**Contro:**
+- ❌ Rotazione bloccata sull'asse Y (orizzontale). Niente "inclina + ruota".
+- ❌ Niente illuminazione dinamica (light-following).
+
+**Quando usarlo:** quasi sempre. È quello che usano siti tipo Apple AirPods landing page, Maserati config, Patek Philippe — anche quando potrebbero fare 3D vero.
+
+**Stato nel progetto La Fenice:** ✅ implementato. Vedi `components/ProductModal.tsx` → `ProductPhotoViewer`.
+
+---
+
+### Strada B — Mesh 3D con Polycam (mobile, gratis)
+
+**Cosa è:** scarichi l'app Polycam su iPhone, scegli "Photo Mode" o "Video Mode", lo lasci processare in cloud per 3-5 minuti, scarichi un `.glb` con texture.
+
+**Pro:**
+- ✅ Mesh 3D vero (interactive rotation libera, illuminazione, depth)
+- ✅ Workflow mobile completo, no PC
+- ✅ Funziona sia da 30+ foto sia da video 60-90s
+- ✅ Gratis fino a 5 modelli/mese (Free tier 2026)
+
+**Contro:**
+- ⚠️ Texture viene **compressa** in fase di mesh generation. Caratteri tipografici sotto 8 pt sull'etichetta diventano leggibili ma non nitidi al 100%.
+- ⚠️ Dimensione file `.glb` con texture 2K: 8-15 MB per prodotto. A 4K: 25-40 MB. Pesante per il web mobile.
+- ❌ Polycam Pro (15$/mese) per mesh più alta risoluzione e nessun watermark.
+
+**Setup:**
+1. Installa **Polycam** da App Store (gratis).
+2. Apri app → tab "Capture" → "Photo Mode" (più preciso di Video Mode per oggetti piccoli).
+3. **Guida intelligente**: l'app ti mostra dove muoverti attorno al flacone con un overlay AR. Segui le indicazioni.
+4. Premi "Process" → upload in cloud → 3-5 min di attesa.
+5. Tap su "Export" → "GLB" → "Download".
+6. Trasferisci il `.glb` al computer e mettilo in `public/prodotti/{slug}/model.glb`.
+7. Dimmi: **"modello 3D Polycam pronto"** → lo monto con React Three Fiber + illuminazione editoriale oro.
+
+**Alternativa equivalente — Luma AI**
+- Stessa filosofia, focus su scene più che oggetti singoli ma funziona anche per packaging.
+- App + cloud, gratis 30 capture/mese.
+- Export `.glb` o `.usdz` (Apple AR).
+
+---
+
+### Strada C — Object Capture nativo iOS (iPhone Pro, gratis, best mobile)
+
+**Cosa è:** API ufficiale Apple introdotta in iOS 17 (Reality Composer Pro / Reality Capture app). Solo per iPhone **Pro** (con LiDAR). Il LiDAR misura la profondità in tempo reale, risultato superiore a Polycam.
+
+**Pro:**
+- ✅ **Migliore qualità tra le opzioni mobile** (LiDAR + foto fuse)
+- ✅ Tutto on-device, nessun upload cloud, privacy totale
+- ✅ Gratis, ufficiale Apple
+- ✅ Output `.usdz` o `.obj` con texture fino a 4K
+- ✅ Funziona con flaconi piccoli (dal cm in su)
+
+**Contro:**
+- ❌ Solo iPhone Pro (12 Pro / 13 Pro / 14 Pro / 15 Pro / 16 Pro). Niente Standard.
+- ❌ Workflow Apple-only: serve un Mac per finalizzare il modello (Reality Composer Pro app).
+
+**Setup (se hai iPhone Pro + Mac):**
+1. Installa **Reality Composer** o **Capture** dall'App Store su iPhone Pro.
+2. Modalità "Object Capture" → segui istruzioni AR per circumnavigare il prodotto da 3 angolazioni (sopra, frontale, dal basso).
+3. L'app crea automaticamente il modello in pochi minuti.
+4. Export `.usdz` → trasferisci a Mac → puoi anche aprirlo in Reality Composer Pro per editarlo.
+5. Converto io `.usdz` → `.glb` con `usdzconvert` di Apple, oppure direttamente con three.js loader.
+
+---
+
+### Strada D — Photogrammetria pro (Meshroom / RealityCapture, desktop)
+
+**Cosa è:** software desktop di photogrammetria professionale. Prendi 30-50 foto, le processa per 30-60 minuti su PC, ottieni il mesh più preciso possibile.
+
+**Pro:**
+- ✅ **Massima qualità raggiungibile** con questa tecnologia
+- ✅ Mesh ad alta densità di poligoni, texture 4K-8K
+- ✅ Etichette leggibili se le foto sono ad alta risoluzione e l'illuminazione era buona
+- ✅ Meshroom è **gratuito e open source**
+
+**Contro:**
+- ❌ Curva di apprendimento. La prima volta ci metti 2-3 ore solo per capire i settings.
+- ❌ Serve PC abbastanza potente (GPU NVIDIA per Meshroom, 16+ GB RAM)
+- ❌ Output `.obj` o `.fbx` da convertire a `.glb` per il web
+- ❌ Texture 4K-8K = file 60-100 MB → richiede ottimizzazione post (decimazione mesh, compressione texture KTX2/Basis)
+
+**Setup base — Meshroom (open source):**
+1. Download da https://alicevision.org/ (gratis, Windows/Linux/macOS).
+2. Apri Meshroom → trascina la cartella con le 30 foto.
+3. Premi "Start" → processo automatico (15-60 min a seconda della macchina).
+4. Output: mesh + texture in cartella `MeshroomCache`.
+5. Apri il `.obj` in **Blender** (gratis) → applica decimate modifier (riduci poligoni da 2M a 50k) → re-bake texture su UV semplificata → export `.glb`.
+6. Mettilo in `public/prodotti/{slug}/model.glb`.
+
+**Alternativa pro — RealityCapture (Epic Games)**
+- A pagamento per uso commerciale (~125$/anno tier base) ma offre la qualità più alta sul mercato.
+- Workflow molto più veloce di Meshroom.
+- Usato per modelli museali, scansione patrimonio UNESCO, prop di film (Avatar 2, Mandalorian).
+
+---
+
+## 5. Quale strada scegliere
+
+### Tabella decisionale
+
+| Tu sei... | Strada consigliata | Perché |
+|---|---|---|
+| Solista, voglio risultato OGGI, etichette devono essere leggibili | **A — 360 spin** | Zero learning curve. 45 min di foto + io faccio il resto. Etichette pulite. |
+| Solista, voglio 3D vero per "wow factor", iPhone normale | **B — Polycam** | Workflow mobile, qualità decente, gratis. |
+| Solista, ho iPhone Pro + Mac, voglio massimo da mobile | **C — Object Capture iOS** | Migliore qualità tra le opzioni mobile, on-device, gratis. |
+| Voglio qualità museale e ho il tempo di imparare | **D — Meshroom** | Massima fedeltà raggiungibile con foto. |
+| Devo fare 50+ prodotti rapidamente | **A + video** | Video di 60s per prodotto, estrazione frame, drag spin. Compromesso veloce. |
+
+### Verdetto per La Fenice (vetrina luxury, ~10 prodotti)
+
+**Strada A — 360 spin foto-based** per il 90% dei prodotti.
+
+**Strada B — Polycam** per **1 prodotto hero** (es. il trattamento Keratin Gold come "presentazione fiore all'occhiello") da mettere in homepage o in sezione "Il prodotto che ha cambiato tutto" → quel singolo prodotto in 3D vero, tutti gli altri in 360 spin foto.
+
+Il contrasto (1 prodotto super-tecnologico + altri rigorosamente fotografici) racconta meglio dell'avere tutto 3D mediocre.
+
+---
+
+## 6. Checklist finale prima di mandare a Claude
+
+Quando hai pronto un prodotto, verifica:
+
+- [ ] Cartella `public/prodotti/{slug-prodotto}/raw/` esiste
+- [ ] Dentro ci sono 30 foto (o 7-12 minimo) numerate `01.jpeg`, `02.jpeg`, ...
+- [ ] Tutte le foto hanno **identica esposizione e bilanciamento bianco** (AE/AF Lock usato correttamente)
+- [ ] Il flacone occupa il 70-80% del frame in tutte le foto
+- [ ] Lo sfondo è **uniforme** (nessuna piega del cartoncino visibile, niente oggetti di scena)
+- [ ] Nessuna foto sfocata (ricontrolla sull'iPhone prima del trasferimento)
+- [ ] Hai aggiornato `lib/products.ts` con i metadati del prodotto (brand, name, slug, ecc.) — oppure dimmi tu i dati e li aggiungo
+
+Quando tutto questo è ok, mandami il messaggio:
+
+> **"foto prodotto {slug-prodotto} pronte in /raw, processale"**
+
+E in 60 secondi le elaboro: rimozione sfondo + montaggio nel sito.
+
+---
+
+## Note finali
+
+- I file `.png` con alpha pesano ~2.5 MB ciascuno. Per il primo deploy va bene; in fase di ottimizzazione finale comprimeremo con `oxipng` + `pngquant` portandoli a 200-500 KB senza perdita visibile.
+- Le foto **raw** restano nella cartella `/raw/` per backup. Non vengono pubblicate sul sito.
+- Se vuoi rifare le foto di un prodotto in futuro (es. nuova etichetta), basta sovrascrivere `/raw/`, dirmi "rifai" e in 60 secondi è aggiornato.
+- Lo script di rimozione sfondo è in `scratchpad/remove_bg.py` (modello U²-Net `isnet-general-use` con alpha matting).
